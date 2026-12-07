@@ -11,7 +11,7 @@
     { key: 'clinics', label: '병원찾기', en: 'Clinics', href: 'clinics.html', sub: [['도입 병원 찾기', 'clinics.html']] },
   ];
   /* 언어 선택: 같은 페이지의 언어별 주소로 이동 (국문=루트, 그 외=/en/ /zh-cn/ /zh-tw/ /ja/) */
-  const LANG_LIST = [['ko', '한국어 (KO)', 'KOR'], ['en', 'English (EN)', 'ENG'], ['zh-cn', '简体中文', '简体'], ['zh-tw', '繁體中文', '繁體'], ['ja', '日本語', '日本語']];
+  const LANG_LIST = [['ko', '한국어 (KO)', 'KOR'], ['en', 'English (EN)', 'ENG'], ['zh-cn', '简体中文', '简体'], ['zh-tw', '繁體中文', '繁體'], ['ja', '日本語', 'JP']];
   const CUR_LANG = document.documentElement.dataset.lang || 'ko';
   const PAGE_FILE = (location.pathname.split('/').pop() || 'index.html');
   const langHref = code => (CUR_LANG === 'ko' ? '' : '../') + (code === 'ko' ? '' : code + '/') + PAGE_FILE;
