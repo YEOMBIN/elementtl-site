@@ -86,8 +86,8 @@
     const card = document.createElement('article');
     card.className = 'ccard';
     card.tabIndex = 0;
-    card.innerHTML = `<div class="ccard__top"><h3>${c.name}</h3><span>${tr(c.area)}</span></div>
-      <p><span>${c.addr}</span></p>
+    card.innerHTML = `<div class="ccard__top"><h3>${tr(c.name)}</h3><span>${tr(c.area)}</span></div>
+      <p><span>${tr(c.addr)}</span></p>
       <div class="acts"><a href="${google(c)}" target="_blank" rel="noopener">${tr('구글 지도')}</a><a href="${naver(c)}" target="_blank" rel="noopener">${tr('네이버 지도')}</a></div>`;
     card.addEventListener('click', e => { if (!e.target.closest('a')) select(i); });
     card.addEventListener('keydown', e => { if (e.key === 'Enter') select(i); });
@@ -110,7 +110,7 @@
     list.innerHTML = '';
     const shown = items.filter(({ c }) =>
       (group === '전체' || c.group === group) &&
-      (!query || (c.name + c.area + c.group + c.addr + tr(c.area) + tr(c.group)).toLowerCase().includes(query.toLowerCase())));
+      (!query || (c.name + c.area + c.group + c.addr + tr(c.name) + tr(c.addr) + tr(c.area) + tr(c.group)).toLowerCase().includes(query.toLowerCase())));
     if (!shown.length) { list.appendChild(empty); paint(shown); return; }
     shown.forEach(it => list.appendChild(it.card));
     list.classList.remove('is-swap'); void list.offsetWidth; list.classList.add('is-swap');
@@ -120,7 +120,7 @@
 
   const chips = [...document.querySelectorAll('.clinic-filter [data-chips] .chip')];
   function paint(shown) {
-    shown = shown || items.filter(({ c }) => (group === '전체' || c.group === group) && (!query || (c.name + c.area + c.group + c.addr + tr(c.area) + tr(c.group)).toLowerCase().includes(query.toLowerCase())));
+    shown = shown || items.filter(({ c }) => (group === '전체' || c.group === group) && (!query || (c.name + c.area + c.group + c.addr + tr(c.name) + tr(c.addr) + tr(c.area) + tr(c.group)).toLowerCase().includes(query.toLowerCase())));
     Object.entries(pins).forEach(([g, p]) => {
       const n = shown.filter(({ c }) => c.group === g).length;
       p.t.textContent = tr(g) + ' ' + n;

@@ -1350,3 +1350,6 @@ html[data-lang="ja"] body, html[data-lang="zh-cn"] body, html[data-lang="zh-tw"]
 html[data-lang="ja"] { --font-kr: "Pretendard", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; }
 html[data-lang="zh-cn"] { --font-kr: "Pretendard", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
 html[data-lang="zh-tw"] { --font-kr: "Pretendard", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+
+/* 다국어 PC 상단 메뉴: 2depth 문구가 길어 옆 메뉴와 겹치지 않도록 줄바꿈 (국문 페이지에는 영향 없음) */
+html[data-lang] .gnb__sub { white-space: normal; width: max-content; max-width: 100px; text-align: center; }

@@ -84,6 +84,8 @@ for (const [code, cfg] of Object.entries(LANGS)) {
   wr('assets/js/i18n/' + code + '/main.js', j);
   // clinics-i18n.js
   const ci = {}; for (const k of CLINIC_KEYS) ci[k] = dict[k] !== undefined ? dict[k] : k;
+  /* 병원명·주소(참고용 번역): i18n/clinics-names.json — 링크(네이버·구글 지도 검색)는 원문 한글로 유지 */
+  { const cn = JSON.parse(rd('i18n/clinics-names.json'))[code] || {}; Object.assign(ci, cn); }
   wr('assets/js/i18n/' + code + '/clinics-i18n.js', '/* 자동 생성: tools/build-i18n.js */\nwindow.CLINIC_I18N = ' + JSON.stringify(ci, null, 2) + ';\n');
   console.log(code, '생성 완료');
 }
