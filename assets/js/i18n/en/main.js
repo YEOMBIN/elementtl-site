@@ -101,7 +101,7 @@
         <div class="ft-top">
           <div>
             <a class="logo" href="index.html" aria-label="ELEMENT-TL home"><img src="../assets/img/logo-white.png" alt="ELEMENT-TL"></a>
-            <p class="ft-info"><span>Official distributor 와이앤와이메디칼 주식회사 · CEO 유종화 · Business Reg. No. 399-88-03448</span><br><span>Address 서울특별시 영등포구 양평로 157, 17층 1702호(양평동5가, 선유도 투웨니퍼스트밸리)</span><br><span>Manufacturer ELEMENIC</span></p>
+            <p class="ft-info"><span>Official Distributor YNY Medical Co., Ltd. · Representative Yu Jong-hwa · Business Registration No. 399-88-03448</span><br><span>Address 157 Yangpyeong-ro, Yeongdeungpo-gu, Seoul, 17F, Room 1702 (Yangpyeong-dong 5-ga, Seonyudo Twenty-first Valley)</span><br><span>Manufacturer ELEMENIC</span></p>
           </div>
           <div class="ft-links"><a href="#" data-todo="The privacy policy will be posted once finalized.">Privacy Policy</a><a href="#" data-todo="The terms of use will be posted once finalized.">Terms of Use</a><a href="inquiry.html">Product Inquiry</a><a href="${BLOG}" target="_blank" rel="noopener">Blog</a><a href="https://www.instagram.com/element_tl_official/" target="_blank" rel="noopener">Instagram</a></div>
         </div>

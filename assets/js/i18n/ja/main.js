@@ -101,7 +101,7 @@
         <div class="ft-top">
           <div>
             <a class="logo" href="index.html" aria-label="ELEMENT-TL ホーム"><img src="../assets/img/logo-white.png" alt="ELEMENT-TL"></a>
-            <p class="ft-info"><span>正規代理店 와이앤와이메디칼 주식회사 · 代表者 유종화 · 事業者登録番号 399-88-03448</span><br><span>住所 서울특별시 영등포구 양평로 157, 17층 1702호(양평동5가, 선유도 투웨니퍼스트밸리)</span><br><span>製造 ELEMENIC</span></p>
+            <p class="ft-info"><span>公式代理店 YNYメディカル株式会社 · 代表者 ユ・ジョンファ · 事業者登録番号 399-88-03448</span><br><span>住所 ソウル特別市 永登浦区 ヤンピョン路157、17階1702号(ヤンピョンドン5街、ソンユド トゥウェニファーストバレー)</span><br><span>製造 ELEMENIC</span></p>
           </div>
           <div class="ft-links"><a href="#" data-todo="プライバシーポリシーは確定後に掲載されます。">プライバシーポリシー</a><a href="#" data-todo="利用規約は確定後に掲載されます。">利用規約</a><a href="inquiry.html">製品導入のお問い合わせ</a><a href="${BLOG}" target="_blank" rel="noopener">Blog</a><a href="https://www.instagram.com/element_tl_official/" target="_blank" rel="noopener">Instagram</a></div>
         </div>

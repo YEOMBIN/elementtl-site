@@ -101,7 +101,7 @@
         <div class="ft-top">
           <div>
             <a class="logo" href="index.html" aria-label="ELEMENT-TL 首頁"><img src="../assets/img/logo-white.png" alt="ELEMENT-TL"></a>
-            <p class="ft-info"><span>官方代理商 와이앤와이메디칼 주식회사 · 代表人 유종화 · 事業者登錄號碼 399-88-03448</span><br><span>地址 서울특별시 영등포구 양평로 157, 17층 1702호(양평동5가, 선유도 투웨니퍼스트밸리)</span><br><span>製造商 ELEMENIC</span></p>
+            <p class="ft-info"><span>官方代理商 YNY醫療株式會社 · 代表人 Yu Jong-hwa · 韓國事業者登記號碼 399-88-03448</span><br><span>地址 韓國首爾特別市永登浦區楊坪路157號 17樓1702室（楊坪洞5街，仙游島 Twenty First Valley）</span><br><span>製造商 ELEMENIC</span></p>
           </div>
           <div class="ft-links"><a href="#" data-todo="隱私權政策確定後將公開。">隱私權政策</a><a href="#" data-todo="使用條款確定後將公開。">使用條款</a><a href="inquiry.html">產品引進諮詢</a><a href="${BLOG}" target="_blank" rel="noopener">Blog</a><a href="https://www.instagram.com/element_tl_official/" target="_blank" rel="noopener">Instagram</a></div>
         </div>
