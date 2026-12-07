@@ -1,4 +1,20 @@
 {
  "학회 &amp; 전시 스케줄": "Conference &amp; Exhibition Schedule",
- "학회 &amp; 전시 갤러리": "Conference &amp; Exhibition Gallery"
+ "학회 &amp; 전시 갤러리": "Conference &amp; Exhibition Gallery",
+ "혈관 관련 분야": "Vascular applications",
+ "색소 관련 분야": "Pigmentation applications",
+ "파장 비교": "Wavelength comparison",
+ "핸드피스 스팟 크기를 최대 24mm까지 키워 한 번에 넓은 면적을 조사합니다.": "The handpiece spot size has been enlarged to a maximum of 24mm, irradiating a wider area at once.",
+ "기록 시점": "Time points",
+ "시술 후 반응이 강하게 나타난 경우 아이스팩 · 냉습포로 진정한 기록이 함께 있습니다.": "Also includes a record of soothing with ice packs and cold compresses when a strong post-treatment reaction occurred.",
+ "넓은 부위는 3mm 스팟으로 간격을 두어 조사했으며, 이후 HALO 토닝 2회를 병행한 기록입니다.": "Record of an individual case: the wider area was irradiated at intervals with a 3mm spot, followed by 2 sessions of HALO toning in combination.",
+ "시술 1시간 후 부종, 1주 후 멍이 나타난 과정이 함께 기록된 사례입니다.": "A case that also records the course of swelling 1 hour after treatment and bruising at 1 week.",
+ "병원명 노출에 동의한 의료기관만 안내합니다. 진료 및 시술 상담은 각 병원으로 문의해 주세요.": "Only medical institutions that have agreed to have their names displayed are listed. Please contact each clinic directly for treatment consultations.",
+ "갤러리는 현장 사진 수령 후 공개됩니다.": "The gallery will be available once photos from the event are received.",
+ "담당자 연락": "Representative contact",
+ "의료기관명": "Medical institution name",
+ "올바른 형식으로 입력해 주세요.": "Please enter the information in the correct format.",
+ "짧은 시간에 여러 번 제출되어 접수되지 않았습니다. 잠시 후 다시 시도해 주세요.": "Your submission was not received because too many were sent in a short time. Please try again shortly.",
+ "일시적인 오류로 접수되지 않았습니다. 잠시 후 다시 시도해 주세요. (입력하신 내용은 그대로 유지됩니다)": "Your inquiry could not be submitted due to a temporary error. Please try again shortly. (Your input will be kept as is)",
+ "현재 문의 접수 기능을 준비 중이라 전송되지 않았습니다. 입력하신 내용은 저장되지 않았습니다.": "Your inquiry could not be sent because the inquiry form is not yet available. Your input has not been saved."
 }

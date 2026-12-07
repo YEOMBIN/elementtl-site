@@ -103,7 +103,7 @@
             <a class="logo" href="index.html" aria-label="ELEMENT-TL 首页"><img src="../assets/img/logo-white.png" alt="ELEMENT-TL"></a>
             <p class="ft-info"><span>官方代理商 와이앤와이메디칼 주식회사 · 代表人 유종화 · 事业者登记号 399-88-03448</span><br><span>地址 서울특별시 영등포구 양평로 157, 17층 1702호(양평동5가, 선유도 투웨니퍼스트밸리)</span><br><span>制造商 ELEMENIC</span></p>
           </div>
-          <div class="ft-links"><a href="#" data-todo="隐私政策确定后发布。">隐私政策</a><a href="#" data-todo="使用条款确定后发布。">使用条款</a><a href="inquiry.html">产品引进咨询</a><a href="${BLOG}" target="_blank" rel="noopener">Blog</a><a href="https://www.instagram.com/element_tl_official/" target="_blank" rel="noopener">Instagram</a></div>
+          <div class="ft-links"><a href="#" data-todo="隐私政策确定后发布。">隐私政策</a><a href="#" data-todo="服务条款确定后发布。">服务条款</a><a href="inquiry.html">产品引进咨询</a><a href="${BLOG}" target="_blank" rel="noopener">Blog</a><a href="https://www.instagram.com/element_tl_official/" target="_blank" rel="noopener">Instagram</a></div>
         </div>
       </div>
       <div class="ft-mark" aria-hidden="true"><img src="../assets/img/logo-white.png" alt=""></div>

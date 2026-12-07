@@ -398,7 +398,7 @@
       f.querySelectorAll('.is-invalid').forEach(x => x.classList.remove('is-invalid')); f.querySelectorAll('.err').forEach(x => x.remove());
       const bad = [...f.querySelectorAll('[required]')].filter(el => el.type === 'checkbox' ? !el.checked : (!el.value.trim() || el.value === 'Select' || (el.type === 'email' && !el.checkValidity()) || (el.type === 'tel' && !/^[0-9+\-\s()]{9,}$/.test(el.value.trim()))));
       if (bad.length) {
-        bad.forEach(el => { const box = el.closest('.field') || el.closest('.consent'); if (!box) return; box.classList.add('is-invalid'); const m = document.createElement('p'); m.className = 'err'; m.textContent = el.type === 'checkbox' ? 'Please agree to the collection and use of personal information.' : (el.value.trim() && (el.type === 'email' || el.type === 'tel') ? 'Please enter in the correct format.' : 'This field is required.'); box.appendChild(m); });
+        bad.forEach(el => { const box = el.closest('.field') || el.closest('.consent'); if (!box) return; box.classList.add('is-invalid'); const m = document.createElement('p'); m.className = 'err'; m.textContent = el.type === 'checkbox' ? 'Please agree to the collection and use of personal information.' : (el.value.trim() && (el.type === 'email' || el.type === 'tel') ? 'Please enter the information in the correct format.' : 'This field is required.'); box.appendChild(m); });
         note.textContent = ''; bad[0].focus(); return;
       }
       const fields = {};
@@ -414,7 +414,7 @@
       } catch (err) {
         note.style.color = '#c0392b';
         const st = Number(err && err.message);
-        note.textContent = st === 429 ? 'Not received because of multiple submissions in a short time. Please try again shortly.' : st === 400 ? 'Please check your entries and try again. (Your input will be kept as is)' : st === 502 ? 'Not received due to a temporary error. Please try again shortly. (Your input will be kept as is)' : 'Not sent because the inquiry function is being prepared. Your input has not been saved.';
+        note.textContent = st === 429 ? 'Your submission was not received because too many were sent in a short time. Please try again shortly.' : st === 400 ? 'Please check your entries and try again. (Your input will be kept as is)' : st === 502 ? 'Your inquiry could not be submitted due to a temporary error. Please try again shortly. (Your input will be kept as is)' : 'Your inquiry could not be sent because the inquiry form is not yet available. Your input has not been saved.';
       }
       btn.disabled = false; btn.classList.remove('is-loading');
     });
