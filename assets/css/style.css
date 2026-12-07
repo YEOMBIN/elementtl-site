@@ -1342,3 +1342,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* 임상 사례 카드: 쌓이는 동안에도 흐려지지 않도록 dim 오버레이 제거 */
 .cases.is-stack .case::after { content: none; display: none; }
+
+/* 다국어(영어·중국어·일본어): 한글 기준 자간(-5%)·줄바꿈·글꼴 조정 (국문 페이지에는 영향 없음) */
+html[data-lang] { --track: 0; }
+html[data-lang="en"] body { word-break: normal; overflow-wrap: break-word; }
+html[data-lang="ja"] body, html[data-lang="zh-cn"] body, html[data-lang="zh-tw"] body { word-break: normal; line-break: strict; overflow-wrap: break-word; }
+html[data-lang="ja"] { --font-kr: "Pretendard", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; }
+html[data-lang="zh-cn"] { --font-kr: "Pretendard", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+html[data-lang="zh-tw"] { --font-kr: "Pretendard", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }

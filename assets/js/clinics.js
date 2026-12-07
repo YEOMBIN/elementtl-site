@@ -16,6 +16,8 @@
     { name: '닥터킨베인의원', group: '인천', area: '검단', addr: '인천 검단구 원당대로 840, 2·3층', q: '닥터킨베인의원 인천' },
   ];
 
+  /* 외국어 페이지에서는 assets/js/i18n/<언어>/clinics-i18n.js 가 window.CLINIC_I18N 을 채웁니다(지역명·버튼·안내). 병원명·주소는 번역하지 않습니다. */
+  const I18N = window.CLINIC_I18N || {}, tr = k => I18N[k] || k;
   const list = document.querySelector('.clinic-list');
   const mapBox = document.getElementById('clinic-map');
   if (!list || !mapBox) return;
@@ -27,7 +29,7 @@
   const PIN = { '서울': [240, 140, 'top'], '인천': [196, 154, 'left'], '경기': [294, 176, 'right'], '대전': [282, 283, 'right'], '울산': [458, 381, 'left'] };
   const M = window.KOREA_MAP, NS = 'http://www.w3.org/2000/svg';
   const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
-  const svg = el('svg', { viewBox: '6 6 624 660', class: 'kmap', role: 'group', 'aria-label': '대한민국 도입 병원 분포 지도' });
+  const svg = el('svg', { viewBox: '6 6 624 660', class: 'kmap', role: 'group', 'aria-label': tr('대한민국 도입 병원 분포 지도') });
   const regs = {}, pins = {};
   Object.entries(M.r).forEach(([code, r]) => {
     const g = Object.keys(REG).find(k => REG[k] === code);
@@ -35,7 +37,7 @@
     if (g) { regs[g] = p; p.addEventListener('click', () => pickGroup(group === g ? '전체' : g)); }
   });
   Object.entries(PIN).forEach(([g, [x, y, side]]) => {
-    const pg = el('g', { class: 'kmap__pin', transform: 'translate(' + x + ' ' + y + ')', tabindex: 0, role: 'button', 'aria-label': g + ' 도입 병원' }, svg);
+    const pg = el('g', { class: 'kmap__pin', transform: 'translate(' + x + ' ' + y + ')', tabindex: 0, role: 'button', 'aria-label': tr(g) + ' ' + tr('도입 병원') }, svg);
     const inner = el('g', { class: 'kmap__pin-in' }, pg);
     el('circle', { r: 11, class: 'kmap__ring' }, inner);
     el('circle', { r: 5.5, class: 'kmap__dot' }, inner);
@@ -84,9 +86,9 @@
     const card = document.createElement('article');
     card.className = 'ccard';
     card.tabIndex = 0;
-    card.innerHTML = `<div class="ccard__top"><h3>${c.name}</h3><span>${c.area}</span></div>
+    card.innerHTML = `<div class="ccard__top"><h3>${c.name}</h3><span>${tr(c.area)}</span></div>
       <p><span>${c.addr}</span></p>
-      <div class="acts"><a href="${google(c)}" target="_blank" rel="noopener">구글 지도</a><a href="${naver(c)}" target="_blank" rel="noopener">네이버 지도</a></div>`;
+      <div class="acts"><a href="${google(c)}" target="_blank" rel="noopener">${tr('구글 지도')}</a><a href="${naver(c)}" target="_blank" rel="noopener">${tr('네이버 지도')}</a></div>`;
     card.addEventListener('click', e => { if (!e.target.closest('a')) select(i); });
     card.addEventListener('keydown', e => { if (e.key === 'Enter') select(i); });
     return { c, card };
@@ -94,7 +96,7 @@
 
   const empty = document.createElement('p');
   empty.className = 'clinic-empty';
-  empty.textContent = '해당 조건의 도입 병원 정보가 아직 없습니다.';
+  empty.textContent = tr('해당 조건의 도입 병원 정보가 아직 없습니다.');
 
   function select(i) {
     if (active > -1) items[active].card.classList.remove('is-active');
@@ -108,7 +110,7 @@
     list.innerHTML = '';
     const shown = items.filter(({ c }) =>
       (group === '전체' || c.group === group) &&
-      (!query || (c.name + c.area + c.group + c.addr).includes(query)));
+      (!query || (c.name + c.area + c.group + c.addr + tr(c.area) + tr(c.group)).toLowerCase().includes(query.toLowerCase())));
     if (!shown.length) { list.appendChild(empty); paint(shown); return; }
     shown.forEach(it => list.appendChild(it.card));
     list.classList.remove('is-swap'); void list.offsetWidth; list.classList.add('is-swap');
@@ -118,10 +120,10 @@
 
   const chips = [...document.querySelectorAll('.clinic-filter [data-chips] .chip')];
   function paint(shown) {
-    shown = shown || items.filter(({ c }) => (group === '전체' || c.group === group) && (!query || (c.name + c.area + c.group + c.addr).includes(query)));
+    shown = shown || items.filter(({ c }) => (group === '전체' || c.group === group) && (!query || (c.name + c.area + c.group + c.addr + tr(c.area) + tr(c.group)).toLowerCase().includes(query.toLowerCase())));
     Object.entries(pins).forEach(([g, p]) => {
       const n = shown.filter(({ c }) => c.group === g).length;
-      p.t.textContent = g + ' ' + n;
+      p.t.textContent = tr(g) + ' ' + n;
       p.pg.classList.toggle('is-off', !n);
       p.pg.classList.toggle('is-sel', group === g);
       p.pg.classList.toggle('is-act', active > -1 && items[active].c.group === g);
@@ -131,10 +133,10 @@
   function pickGroup(g) {
     group = g;
     zoomTo(g);
-    chips.forEach(c => c.classList.toggle('is-active', c.textContent.trim() === g));
+    chips.forEach(c => c.classList.toggle('is-active', (c.dataset.group || c.textContent.trim()) === g));
     apply();
   }
-  chips.forEach(chip => chip.addEventListener('click', e => { e.preventDefault(); pickGroup(chip.textContent.trim()); }));
+  chips.forEach(chip => chip.addEventListener('click', e => { e.preventDefault(); pickGroup(chip.dataset.group || chip.textContent.trim()); }));
   const form = document.querySelector('.clinic-filter .search');
   const input = form?.querySelector('input');
   form?.addEventListener('submit', e => { e.preventDefault(); query = input.value.trim(); apply(); });

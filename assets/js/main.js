@@ -10,7 +10,13 @@
     { key: 'support', label: '고객지원', en: 'Support', href: 'inquiry.html', sub: [['제품 도입 문의', 'inquiry.html'], ['데모 신청', 'demo.html']] },
     { key: 'clinics', label: '병원찾기', en: 'Clinics', href: 'clinics.html', sub: [['도입 병원 찾기', 'clinics.html']] },
   ];
-  const LANGS = [['한국어 (KO)', true], ['English (EN)'], ['简体中文'], ['繁體中文'], ['日本語']];
+  /* 언어 선택: 같은 페이지의 언어별 주소로 이동 (국문=루트, 그 외=/en/ /zh-cn/ /zh-tw/ /ja/) */
+  const LANG_LIST = [['ko', '한국어 (KO)', 'KOR'], ['en', 'English (EN)', 'ENG'], ['zh-cn', '简体中文', '简体'], ['zh-tw', '繁體中文', '繁體'], ['ja', '日本語', '日本語']];
+  const CUR_LANG = document.documentElement.dataset.lang || 'ko';
+  const PAGE_FILE = (location.pathname.split('/').pop() || 'index.html');
+  const langHref = code => (CUR_LANG === 'ko' ? '' : '../') + (code === 'ko' ? '' : code + '/') + PAGE_FILE;
+  const LANGS = LANG_LIST.map(([c, l]) => [l, c === CUR_LANG, langHref(c)]);
+  const LANG_BTN = (LANG_LIST.find(x => x[0] === CUR_LANG) || LANG_LIST[0])[2];
 
   const active = document.body.dataset.page || '';
 
@@ -23,8 +29,8 @@
         <a class="logo" href="index.html" aria-label="엘레멘트티엘 홈"><img src="assets/img/logo-white.png" alt="엘레멘트티엘"></a>
         <ul class="gnb">${MENU.map(m => `<li><a href="${m.href}" class="${m.key === active ? 'is-active' : ''}">${m.label}</a><div class="gnb__sub">${m.sub.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div></li>`).join('')}</ul>
         <div class="util">
-          <div class="lang"><button class="lang__btn" type="button" aria-haspopup="true">KOR ${CHEV}</button>
-            <div class="lang__list">${LANGS.map(([l, on]) => `<a href="#"${on ? ' aria-current="true"' : ''}>${l}</a>`).join('')}</div></div>
+          <div class="lang"><button class="lang__btn" type="button" aria-haspopup="true">${LANG_BTN} ${CHEV}</button>
+            <div class="lang__list">${LANGS.map(([l, on, h]) => `<a href="${h}" hreflang="${l === '한국어 (KO)' ? 'ko' : ''}"${on ? ' aria-current="true"' : ''}>${l}</a>`).join('').replace(/ hreflang=""/g, '')}</div></div>
           <a class="btn btn--primary" href="inquiry.html">제품 도입 문의 ${ARROW}</a>
           <button class="menu-btn" type="button" aria-label="메뉴 열기"><span></span></button>
         </div>
@@ -36,7 +42,7 @@
       </div></div>
       <nav class="mnav" aria-label="모바일 메뉴">
         ${MENU.map(m => `<div class="mnav__item"><a href="${m.href}">${m.label}<small>${m.en}</small></a><div class="mnav__sub">${m.sub.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div></div>`).join('')}
-        <div class="mnav__lang"><span class="overline">Language</span><div class="chips">${LANGS.map(([l, on]) => `<a class="chip${on ? ' is-active' : ''}" href="#">${l.replace(/ \(.+\)/, '')}</a>`).join('')}</div></div>
+        <div class="mnav__lang"><span class="overline">Language</span><div class="chips">${LANGS.map(([l, on, h]) => `<a class="chip${on ? ' is-active' : ''}" href="${h}">${l.replace(/ \(.+\)/, '')}</a>`).join('')}</div></div>
         <a class="btn btn--white" href="inquiry.html">제품 도입 문의 ${ARROW}</a>
       </nav>`;
 
