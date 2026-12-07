@@ -11,7 +11,7 @@ const LANGS = {
   'en': { html: 'en', font: null },
   'zh-cn': { html: 'zh-CN', font: 'Noto+Sans+SC:wght@300;400;500;600;700' },
   'zh-tw': { html: 'zh-TW', font: 'Noto+Sans+TC:wght@300;400;500;600;700' },
-  'ja': { html: 'ja', font: 'Noto+Sans+JP:wght@300;400;500;600;700' },
+  'jp': { html: 'ja', font: 'Noto+Sans+JP:wght@300;400;500;600;700' },
 };
 const NOTRANSLATE = new Set(['한국어 (KO)']);
 const ATTRS = ['alt', 'title', 'placeholder', 'aria-label', 'content', 'data-todo', 'data-title', 'data-body'];

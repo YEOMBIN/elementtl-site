@@ -8,7 +8,7 @@ const ROOT = path.join(__dirname, '..');
 const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), wr = (f, s) => fs.writeFileSync(path.join(ROOT, f), s);
 const SITE = 'https://elementlaser.co.kr';
 const PAGES = ['index', 'product', 'clinics', 'press', 'conference', 'blog', 'inquiry', 'demo'];
-const CODES = [['ko', 'ko', ''], ['en', 'en', 'en/'], ['zh-CN', 'zh-cn', 'zh-cn/'], ['zh-TW', 'zh-tw', 'zh-tw/'], ['ja', 'ja', 'ja/']];
+const CODES = [['ko', 'ko', ''], ['en', 'en', 'en/'], ['zh-CN', 'zh-cn', 'zh-cn/'], ['zh-TW', 'zh-tw', 'zh-tw/'], ['ja', 'jp', 'jp/']];
 
 function sub(src, a, b, label) { if (src.includes(b)) return src; if (!src.includes(a)) throw new Error('패턴 없음: ' + label); return src.replace(a, () => b); }
 

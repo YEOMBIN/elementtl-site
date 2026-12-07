@@ -10,8 +10,8 @@
     { key: 'support', label: 'カスタマーサポート', en: 'Support', href: 'inquiry.html', sub: [['製品導入のお問い合わせ', 'inquiry.html'], ['デモのお申し込み', 'demo.html']] },
     { key: 'clinics', label: '医療機関検索', en: 'Clinics', href: 'clinics.html', sub: [['導入医療機関を探す', 'clinics.html']] },
   ];
-  /* 언어 선택: 같은 페이지의 언어별 주소로 이동 (국문=루트, 그 외=/en/ /zh-cn/ /zh-tw/ /ja/) */
-  const LANG_LIST = [['ko', '한국어 (KO)', 'KOR'], ['en', 'English (EN)', 'ENG'], ['zh-cn', '简体中文', '简体'], ['zh-tw', '繁體中文', '繁體'], ['ja', '日本語', 'JP']];
+  /* 언어 선택: 같은 페이지의 언어별 주소로 이동 (국문=루트, 그 외=/en/ /zh-cn/ /zh-tw/ /jp/) */
+  const LANG_LIST = [['ko', '한국어 (KO)', 'KOR'], ['en', 'English (EN)', 'ENG'], ['zh-cn', '简体中文', '简体'], ['zh-tw', '繁體中文', '繁體'], ['jp', '日本語', 'JP']];
   const CUR_LANG = document.documentElement.dataset.lang || 'ko';
   const PAGE_FILE = (location.pathname.split('/').pop() || 'index.html');
   const langHref = code => (CUR_LANG === 'ko' ? '' : '../') + (code === 'ko' ? '' : code + '/') + PAGE_FILE;
